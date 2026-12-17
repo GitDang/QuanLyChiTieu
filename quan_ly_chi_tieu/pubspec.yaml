@@ -19,7 +19,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.5 <4.0.0'
+  sdk: '>=3.10.0 <4.0.0'
+  flutter: '>=3.38.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -46,7 +47,9 @@ dependencies:
   fl_chart: 0.64.0
   image_picker: ^1.1.2
   path_provider: ^2.0.11
-  in_app_purchase: ^3.2.3
+  in_app_purchase: 3.3.0
+  # Billing 8.0.0; keep this version compatible with Flutter 3.38.
+  in_app_purchase_android: 0.5.0
   flutter_plugin_android_lifecycle: ^2.0.28
   image_picker_android: ^0.8.12+24
   path_provider_android: ^2.2.17

@@ -11,6 +11,15 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(':app')
+
+    if (project.name in ['connectivity_plus', 'fluttertoast']) {
+        // These plugins use SDK 33, below their AndroidX dependencies.
+        project.plugins.withId('com.android.library') {
+            project.androidComponents.finalizeDsl { androidDsl ->
+                androidDsl.compileSdk = project(':app').android.compileSdk
+            }
+        }
+    }
 }
 
 tasks.register("clean", Delete) {
